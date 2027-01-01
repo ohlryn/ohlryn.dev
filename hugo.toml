@@ -1,0 +1,30 @@
+baseURL = "https://ohlryn.dev/"
+title = "Ohlryn"
+timeZone = "Asia/Seoul"
+defaultContentLanguage = "en"
+disableKinds = ["taxonomy", "term", "section"]
+ignoreFiles = ["__pycache__", "\\.pyc$"]
+
+[outputs]
+home = ["HTML", "RSS"]
+
+[permalinks.page]
+posts = "/posts/:slug/"
+
+[markup.goldmark.extensions]
+strikethrough = false
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[languages.en]
+weight = 1
+label = "English"
+locale = "en"
+title = "Ohlryn"
+
+[languages.ko]
+weight = 2
+label = "한국어"
+locale = "ko"
+title = "올린"

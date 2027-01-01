@@ -1,0 +1,7 @@
+{{ $left := 64.0 }}{{ $right := 788 }}{{ $perYear := div 724.0 146 }}{{ $perPoint := div 250.0 27 }}
+<svg class="decade" viewBox="0 0 792 312" role="img" aria-label="{{ i18n "decade_alt" }}"><path class="zero" d="
+{{- range slice 0 10 20 }}M{{ $left }} {{ printf "%.1f" (add 24 (mul (sub 20.5 .) $perPoint)) }}H{{ $right }}{{ end }}"/>
+{{- range slice 0 10 20 }}<text x="54" y="{{ printf "%.1f" (add 29 (mul (sub 20.5 .) $perPoint)) }}" text-anchor="end">{{ . }}%</text>{{ end }}
+{{- range slice 1880 1910 1940 1970 2000 }}<text x="{{ printf "%.0f" (add $left (mul (sub . 1871) $perYear)) }}" y="308" text-anchor="middle">{{ . }}</text>{{ end }}
+{{- range .Resources.Get "decade.json" | transform.Unmarshal }}{{ $year := float (index . 0) }}{{ $rate := float (index . 1) }}<circle class="{{ cond (lt $rate 0) "on" "off" }}" cx="{{ printf "%.1f" (add $left (mul (sub $year 1871) $perYear)) }}" cy="{{ printf "%.1f" (add 24 (mul (sub 20.5 $rate) $perPoint)) }}" r="2"/>{{ end -}}
+</svg>

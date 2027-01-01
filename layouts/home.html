@@ -1,0 +1,16 @@
+{{ define "main" }}{{ $l := .Language.Locale }}{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<div class="hero">{{ partial "top.html" . }}
+<section class="wrap say"><h1>{{ i18n "headline" | safeHTML }}</h1><p>{{ i18n "lead" }}</p></section>
+<div class="land" data-locale="{{ $l }}" data-bought="{{ i18n "bought" }}" data-not-yet="{{ i18n "not_yet" }}"><canvas aria-hidden="true"></canvas><div class="rows" aria-hidden="true">{{ range slice 1 3 10 25 }}<span data-row="{{ . }}">{{ i18n "years" (dict "n" .) }}</span>{{ end }}</div></div>
+<div class="wrap pick"><label><output class="big" for="start-{{ $l }}"></output><input id="start-{{ $l }}" type="range" min="0" aria-label="{{ i18n "when_label" }}"></label>
+<dl>{{ range slice "1" "10" "30" }}<div><dt>{{ i18n (printf "after_%s" .) }}</dt><dd data-hold="{{ . }}"></dd></div>{{ end }}</dl></div>
+<div class="wrap note"><p>{{ i18n "land_note" | safeHTML }} {{ with site.GetPage "/posts/ten-years" }}<a class="link" href="{{ .RelPermalink }}">{{ i18n "land_link" }}</a>{{ end }}</p></div></div>
+<section class="wrap posts" id="posts-{{ $l }}"><h2>{{ i18n "writing" }}</h2>
+{{ $lead := or (index (where $posts "Params.featured" true) 0) (index $posts 0) }}{{ with $lead }}{{ partial "card.html" (dict "page" . "class" "lead") }}{{ end }}
+{{ with complement (slice $lead) $posts }}<div class="three">{{ range . }}{{ partial "card.html" (dict "page" . "class" "") }}{{ end }}</div>{{ end }}</section>
+<section class="engine"><div class="wrap"><div><h2>{{ i18n "engine" | safeHTML }}</h2><p>{{ i18n "engine_what" }}</p><div class="go"><a class="link" href="{{ i18n "docs_url" }}">{{ i18n "see_docs" }}</a><a class="link" href="https://github.com/ohlryn/ohlryn">{{ i18n "see_code" }}</a></div></div>
+<figure class="lost"><h3>{{ i18n "lost_title" }}</h3><svg class="sum" viewBox="0 0 300 40" aria-hidden="true">
+{{- range $i := seq 0 118 }}<circle cx="{{ add (mul (div $i 4) 10) 5 }}" cy="{{ add (mul (mod $i 4) 10) 5 }}" r="2.9" style="fill:{{ if lt $i 55 }}var(--o){{ else if lt $i 71 }}var(--a){{ else }}#5E93CC{{ end }}"/>{{ end -}}
+</svg><ol><li style="--c:var(--o)"><span class="big">5.51</span>{{ i18n "lost_signal" }}</li><li style="--c:var(--a)"><span class="big">1.60</span>{{ i18n "lost_slip" }}</li><li style="--c:#5E93CC"><span class="big">4.80</span>{{ i18n "lost_fee" }}</li></ol><figcaption>{{ i18n "trade_note" }}</figcaption></figure></div></section>
+{{ end }}
+{{ define "after" }}<script type="application/json" id="land-data">{{ (resources.Get "land.json").Content | safeJS }}</script><script>{{ (resources.Get "land.js").Content | safeJS }}</script>{{ end }}

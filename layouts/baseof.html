@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ .Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ i18n "lead" }}{{ end }}">
+{{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}{{ with site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}">{{ end }}
+{{ $icon := partial "logo.html" "mark" | resources.FromString "icon.svg" | fingerprint }}<link rel="icon" type="image/svg+xml" href="{{ $icon.RelPermalink }}">
+<link rel="stylesheet" href="{{ "fonts/fonts.css" | relURL }}">
+{{ $css := slice (resources.Get "brand.css") (resources.Get "site.css") | resources.Concat "site.css" | fingerprint }}<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+<div class="site" lang="{{ .Language.Locale }}">{{ block "main" . }}{{ end }}{{ partial "foot.html" . }}</div>{{ block "after" . }}{{ end }}
+</body>
+</html>

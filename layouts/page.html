@@ -1,0 +1,4 @@
+{{ define "main" }}<div class="glow">{{ partial "top.html" . }}
+<article class="wrap article"><h1>{{ partial "title.html" .Title }}</h1><p class="sub">{{ partial "title.html" .Description }}</p><time class="byline" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date") }}</time>
+{{ partial "title.html" .Content }}
+<p class="back"><a class="link" href="{{ site.Home.RelPermalink }}#posts-{{ .Language.Locale }}">{{ i18n "all_writing" }}</a></p></article></div>{{ end }}

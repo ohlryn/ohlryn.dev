@@ -1,0 +1,4 @@
+<header class="wrap top">
+<a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" site.Language.Locale }}</a>
+<nav aria-label="{{ i18n "menu" }}"><a href="{{ site.Home.RelPermalink }}#posts-{{ site.Language.Locale }}">{{ i18n "writing" }}</a><a href="{{ i18n "docs_url" }}">{{ i18n "engine_docs" }}</a><a class="out" href="https://github.com/ohlryn/ohlryn">GitHub</a>{{ range .Translations }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}</nav>
+</header>

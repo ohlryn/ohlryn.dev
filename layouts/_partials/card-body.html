@@ -1,0 +1,1 @@
+{{ $page := . }}{{ with .Params.cover }}<div class="pic">{{ partial (printf "covers/%s.html" .) $page }}</div>{{ end }}<div class="txt"><h3>{{ partial "title.html" .Title }}</h3><p>{{ partial "title.html" .Description }}</p><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date") }}</time></div>

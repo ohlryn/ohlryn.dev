@@ -1,0 +1,5 @@
+<div class="grids" role="img" aria-label="{{ range $i, $held := .Resources.Get "lost.json" | transform.Unmarshal }}{{ if $i }}, {{ end }}{{ i18n "lost_share" $held }}{{ end }}">
+{{- range .Resources.Get "lost.json" | transform.Unmarshal }}<div><svg viewBox="0 0 100 100" aria-hidden="true">
+{{- $lost := math.Round (float .lost) }}{{ range $i := seq 0 99 }}<circle class="{{ cond (lt $i $lost) "on" "off" }}" cx="{{ add (mul (mod $i 10) 10) 5 }}" cy="{{ add (mul (div $i 10) 10) 5 }}" r="3.1"/>{{ end -}}
+</svg><span><b class="big">{{ .lost }}%</b>{{ i18n "lost_after" . }}</span></div>{{ end -}}
+</div>
